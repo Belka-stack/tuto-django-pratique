@@ -1,6 +1,16 @@
-FROM python:3.12-slim
+FROM python:3.13-slim
+RUN mkdir /opt/app
 
-RUN pwd
-RUN ls -al 
+WORKDIR /opt/app
 
-ENTRYPOINT [ "tail", "-f", "/dev/null" ]
+RUN apt update && apt install -y \
+    make \
+    && apt clean \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --upgrade pip
+
+RUN pip install poetry
+
+COPY . /opt/app
+RUN poetry install --no-interaction --no-ansi

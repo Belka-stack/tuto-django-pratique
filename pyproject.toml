@@ -1,0 +1,20 @@
+[project]
+name = "tuto-django-pratique"
+version = "0.1.0"
+description = "Projet pratique Django suivant le livre ENI"
+authors = [
+    {name = "Belka-stack",email = "Belkabakouche@gmail.com"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "django (>=5.2,<6.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
