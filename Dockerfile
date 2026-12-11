@@ -10,7 +10,11 @@ RUN groupadd -g "${GID}" django && useradd --create-home --no-log-init -u "${UID
 RUN mkdir /opt/app && chown "${UID}:${GID}" /opt/app
 
 USER django
+ENV HOME=/opt/app
+ENV POETRY_CACHE_DIR=/opt/app/.cache
+ENV POETRY_VIRTUALENVS_PATH=/opt/app/.venv
 
 WORKDIR /opt/app
+
 
 COPY --chown="${UID}:${GID}" README.md pyproject.toml poetry.* /opt/app/

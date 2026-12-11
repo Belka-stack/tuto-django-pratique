@@ -1,0 +1,7 @@
+projet/static/*
+!projet/static/README.md
+!projet/static/media
+projet/static/media/*
+!projet/static/media/README.md
+.venv/
+.cache/
