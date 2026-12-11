@@ -1,16 +1,16 @@
 FROM python:3.13-slim
-RUN mkdir /opt/app
+
+ARG UID=1000
+ARG GID=1000
+
+ENV PYTHONUNBUFFERED=1
+
+RUN groupadd -g "${GID}" django && useradd --create-home --no-log-init -u "${UID}" -g "${GID}" django
+
+RUN mkdir /opt/app && chown "${UID}:${GID}" /opt/app
+
+USER django
 
 WORKDIR /opt/app
 
-RUN apt update && apt install -y \
-    make \
-    && apt clean \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN pip install --upgrade pip
-
-RUN pip install poetry
-
-COPY . /opt/app
-RUN poetry install --no-interaction --no-ansi
+COPY --chown="${UID}:${GID}" README.md pyproject.toml poetry.* /opt/app/
