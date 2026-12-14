@@ -4,4 +4,5 @@ projet/static/*
 projet/static/media/*
 !projet/static/media/README.md
 .venv/
-.cache/
+.cache/__pycache__/
+*.py[cod]
