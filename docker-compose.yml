@@ -8,3 +8,34 @@ services:
       - ./:/opt/app
     ports:
       - "8000:8000"
+    depends_on:
+      tuto_django_postgres:
+        condition: service_healthy
+    environment:
+      - POSTGRES_HOST=tuto_django_postgres
+      - POSTGRES_DB=project
+      - POSTGRES_USER=django
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_PORT=5432
+
+  tuto_django_postgres:
+    container_name: tuto_django_postgres
+    image: postgres:14-alpine
+    environment:
+      - POSTGRES_DB=project
+      - POSTGRES_USER=django
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_PORT=5432
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U django -d project -c 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  pg_data:
